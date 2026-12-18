@@ -124,6 +124,11 @@ app.get('/metrics', async (_req, res) => {
   res.end(await client.register.metrics());
 });
 
+// DEMO-ONLY: Controlled 500 error endpoint used for Q2 alerting demonstration.
+app.get('/api/debug/error', (_req, res) => {
+  res.status(500).json({ error: 'Simulated 500 error (demo-only)' });
+});
+
 app.use((err, _req, res, _next) => {
   console.error(err);
   res.status(500).json({ error: 'Internal server error' });
